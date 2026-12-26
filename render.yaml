@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pulsedefi-telegram-app
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix server --include=dev && npm install --prefix client --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
